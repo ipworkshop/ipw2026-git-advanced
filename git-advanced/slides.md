@@ -1124,8 +1124,63 @@ Note: GitLab as well, or any other git platform
 
 ---
 
-# How to review PRs
+# Pull/Merge Requests
 
+- Used everywhere, get used to making them
+- Clearly explain why you are making this PR
+- See CONTRIBUTING.md (https://github.com/tock/tock/blob/master/.github/CONTRIBUTING.md)
+
+---
+
+# When creating a PR...
+
+- Keep your PRs as small as possible (writing code is easy, review takes time, and you WILL need to make changes)
+- If you are going to use AI, use it to guide you throughout the project, or do the parts that are repetetive (e.g. builder pattern)
+  - PR Messages written with AI signals disrespect for my time, I will close your PR
+- Every line of code added to the project makes an implicit contract: "The maintainers of this repository will ensure this features continues to work into the future"
+  - Not to mention once an API is introduced, making breaking changes is not as simple...
+- Don't take change requests personally. You are more than just your code, so don't think that if someone disagrees with your code it means they disagree with you.
+  - Everyone has the same goal: to produce the best code possible
+  - I've had a PR with more comments than lines of code changed
+
+---
+
+# When reviewing a PR...
+
+- Avoid nitpicks (i.e. requests for changes that do not impact the overall feature, and are a personal preference)
+  - If its a style issue -> if its not caught by an automated tool then its not enforced. If you want it enforced, add it to the checker.
+  - Some nitpicks are OK if and only if you do it at the beginning of the review process. Don't block features because you want to add an extra blank line.
+- Critique the code, not the person.
+  - Everyone has the same goal: to produce the best code possible
+  - If someone makes a mistake, work together to help them understand WHY it's a mistake and HOW they should correct it. PRs are a learning opportunity
+- Ideally, avoid "LGTM" (Looks Good To Me)
+  - This means, just approving without looking over the code
+  - You will end up with code that is bad, even from experienced programmers
+
+---
+
+# Study case: Opening a PR on GitHub
+
+https://github.com/wyliodrinembeddediot/tockloader-rs
+
+- Notice also: PR templates
+
+---
+
+# PR Automation
+
+- Every PR has some part of checking that is boring / hard to do manually 
+  - Check that it compiles
+  - Check that the coding style is being adhered to
+  - Label the PR
+  - Automatically deploy a preview 👀
+  - Code coverage
+- We use automation!
+  - Github Actions -> The workflows, secrets & other elements of the ecosystem
+  - Github Runners -> physical machines either GitHub offfers or you add that run your workflows
+
+---
+layout: center
 ---
 
 # Workflows
@@ -1134,17 +1189,41 @@ Note: GitLab as well, or any other git platform
 
 # DCO / Commit signing
 
+- Common to require your commits to be signed
+- Signed commits help in two ways:
+  - Ensures no one is claiming to make a PR in your name
+  - If 2+ companies work on the same project, kindof helps to mark "who did what"
+- It is now a setting by GitHub on the repository
+
+https://github.com/WyliodrinEmbeddedIoT/tockloader-rs/pull/128
+
 ---
 
 # Conventional Commits
+
+- Have a standard format commit messages come in
+- Subconciously helps you squash down your commits to a handful of relevant self-standing commits
+- If you break something, its easy to see what each commit did
+
+```bash
+feat(api): add an API endpoint for getting a random cat photo
+```
+
+https://www.conventionalcommits.org/en/v1.0.0/
 
 ---
 
 # Cargo Build, Cargo Check ...
 
+https://github.com/WyliodrinEmbeddedIoT/tockloader-rs/actions/runs/27516882962/workflow
+
+https://github.com/WyliodrinEmbeddedIoT/tockloader-rs/actions/runs/27516882962
+
 ---
 
 # PR Labeler
+
+https://github.com/tock/tock/blob/master/.github/labeler.yml
 
 ---
 
@@ -1156,3 +1235,14 @@ Come ask be about these things, if you are interested:
 - `git submodule` - hell on earth, but useful to have a git-in-git thing
 - `git worktree` - Have more than one branch checked out at the same time
 - Google's `repo` - Orchestrate multiple repositories at the same time. Famously used by Android Open Source Project (AOSP)
+- Build git fram scratch - any interest?
+
+---
+layout: center
+---
+
+# Feedback
+
+It helps us out :)
+
+![feedback.png](./feedback.png)
