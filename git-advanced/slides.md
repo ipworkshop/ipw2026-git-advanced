@@ -1114,6 +1114,82 @@ gitGraph:
 ```
 
 ---
+
+# `git reset`
+
+<div class="relative">
+
+  <div class="absolute inset-0" v-click.hide="1">
+
+  ```mermaid
+    ---
+  config:
+    gitGraph:
+      mainBranchName: ".         main"
+  ---
+  gitGraph:
+    commit id:"A1"
+    commit id:"A2"
+    commit id:"A3"
+    commit id:"A4"
+  ```
+
+  ```mermaid
+  ---
+  config:
+    gitGraph:
+      mainBranchName: origin/main
+  ---
+  gitGraph:
+    commit id:"A1"
+    commit id:"A2"
+    commit id:"A3"
+  ```
+
+  ```bash
+  # Setup above branches
+  ```
+
+  </div>
+
+  <div class="absolute inset-0" v-click="1">
+
+  ```mermaid
+    ---
+  config:
+    gitGraph:
+      mainBranchName: ".         main"
+  ---
+  gitGraph:
+    commit id:"A1"
+    commit id:"A2"
+    commit id:"A3"
+  ```
+
+  ```mermaid
+  ---
+  config:
+    gitGraph:
+      mainBranchName: origin/main
+  ---
+  gitGraph:
+    commit id:"A1"
+    commit id:"A2"
+    commit id:"A3"
+  ```
+
+  ```bash
+  # Setup above branches
+  git reset --hard origin/main # This will delete changes
+  git reset --soft origin/main # This will keep your changes
+  ```
+
+  </div>
+
+
+</div>
+
+---
 layout: cover
 ---
 

@@ -14,8 +14,9 @@ demo-6-dir := source_dir() + "/6-merge"
 demo-7-dir := source_dir() + "/7-merge-conflict"
 demo-8-dir := source_dir() + "/8-rebase"
 demo-9-dir := source_dir() + "/9-rebase-actions"
+demo-10-dir := source_dir() + "/10-reset"
 
-all: demo-1 demo-2 demo-3 demo-4 demo-5 demo-6 demo-7 demo-8 demo-9
+all: demo-1 demo-2 demo-3 demo-4 demo-5 demo-6 demo-7 demo-8 demo-9 demo-10
 
 demo-1:
     #!/usr/bin/env bash
@@ -254,6 +255,30 @@ demo-9:
 
     git checkout feature
 
+demo-10:
+    #!/usr/bin/env bash
+
+    set -euo pipefail
+
+    rm -rf {{demo-10-dir}}
+    mkdir {{demo-10-dir}}    
+
+    cd {{demo-10-dir}}
+    mkdir server && cd server && git init --bare && cd ..
+    git clone ./server ./you
+
+    cd you
+
+    cat {{hello1}} > file.txt
+    git add . && git commit -m "A1"
+    git commit --allow-empty -m "A2"
+    git commit --allow-empty -m "A3"
+
+    git push
+
+    cat {{hello2}} > file.txt
+    echo 'API Key' > secret.txt
+
 clean:
     rm -rf {{demo-1-dir}}
     rm -rf {{demo-2-dir}}
@@ -264,3 +289,4 @@ clean:
     rm -rf {{demo-7-dir}}
     rm -rf {{demo-8-dir}}
     rm -rf {{demo-9-dir}}
+    rm -rf {{demo-10-dir}}
